@@ -1,0 +1,12 @@
+# Pied Piper Data - NEVER UPLOAD THESE!
+storage/
+metadata/
+uploads/
+
+# Python environment
+__pycache__/
+*.pyc
+.env
+venv/
+.DS_Store
+node_modules/
