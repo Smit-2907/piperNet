@@ -1,0 +1,649 @@
+WORKOUT HUB
+
+Name: Smit Solanki
+(TYBCA)
+Exam no:646
+
+ACKNOWLEDGEMENT
+I am deeply thankful to a higher power for granting me the courage and
+determination to complete this project. This project stands as a testament to the
+heartfelt cooperation and support we've received from those who played a pivotal
+role in its grand success.
+I would like to convey my appreciation to our Principal, Dr. Chintan Chavda, for
+providing the essential infrastructure, laboratory resources, and invaluable
+guidance throughout this project's journey.
+I take great pleasure in expressing my profound gratitude to my Project Guide, Miss.
+Jaina Patel, whose invaluable assistance has been instrumental in our progress. Her
+guidance and support at every stage of this work have been truly remarkable.
+I also extend my thanks to all the faculty members who have aided in my learning
+and knowledge acquisition during the project's execution.
+Finally, but no less important, I want to express my deep and earnest gratitude to
+my friends and family members who have directly or indirectly contributed to the
+successful completion of this work.
+
+INDE
+X
+
+No.
+
+Topic Name
+
+Page No.
+
+1.
+
+Project Introduction
+
+4
+
+2.
+
+Project Profile
+
+5
+
+3.
+4.
+
+Scope Of Work
+An Existing System
+
+6
+7
+
+5.
+
+Requirement Analysis
+
+8
+
+6.
+
+Need of Proposed System
+
+9
+
+7.
+
+Feasibility Study
+
+10
+
+8.
+
+System Features
+
+11
+
+9.
+
+12
+
+10.
+
+Hardware and Software
+Requirement
+Introduction to Frontend
+
+11.
+
+Introduction to Backend
+
+14
+
+12.
+
+Data Flow Diagram
+
+15
+
+13.
+
+Data Dictionary
+
+20
+
+14.
+
+Screen Layout
+
+21
+
+15.
+
+23
+
+16.
+
+Testing Procedures &
+Implementation
+Limitations
+
+17.
+
+Feature Enhancement
+
+25
+
+18.
+
+Conclusion
+
+26
+
+19.
+
+Bibliography
+
+27
+
+13
+
+24
+
+INTRODUCTION
+Welcome to my website. The name of my website is “Workout Hub”.
+As per my website’s name my website is about home workout. If you have less or no
+time for go gym, my website is for you.
+If you want to use my website you have to register yourself first. It has a user
+friends inter-face so anyone can use.
+My website has warm-ups, stretching and preset workouts.
+This website is its beginning stage, I will add more interesting things like workouts
+for women, may be gym workout and other amazing features.
+
+Project
+Profile
+1.
+
+Project Title
+
+Workout Hub
+
+2.
+
+Front-End
+
+PHP
+
+3.
+
+Back-End
+
+MYSQL
+
+4.
+
+Visual Studio Code , XAMPP
+
+5.
+
+Software
+Requirement
+Operating System
+
+6.
+
+Documentation Tool Microsoft Word Standard 13
+
+7.
+
+Project Guide
+
+Miss.Jaina Patel
+
+8.
+
+Submitted By
+
+Smit Solanki
+
+9.
+
+Submitted To
+
+Sardar Patel University
+
+10.
+
+College Name
+
+St. Stephen Institute of
+Business
+
+Windows
+
+Management & Technology,
+Anand
+
+SCOPE OF WORK
+Warm-ups:
+This website contains body warming exercises.
+Pre-set Workouts:
+In this website there are many pre-set workouts. Ex:- mix workouts.
+Muscle group workout:
+In muscle group workout this project has many exercise for each muscle groups.
+Stretching:
+This project has stretching exercises after workouts for maintaining mobility of
+body.
+
+AN EXISTING SYSTEM
+In this system there are many limitation the system like. They have not login
+information and fitness tracking module.
+They have them are pre-set workouts but most of them are for gym and want some
+instruments dumbbells, mats & others.
+They have not a user friendly interface. Their user interface has many sponsors so many
+ads are interfere your workout.
+
+REQUIREMENT ANALYSIS
+• Requirement Gathering and Analysis: All possible requirement of the system to be developed are captured
+in this phase and documented in a requirement specification document.
+• System Design: The requirement specifications from first phase are studied in this phase and the system
+design is prepared. This system design helps in specifying hardware and system requirements and helps in
+defining the overall system architecture.
+• Implementation: With inputs from the system design, the system is first developed in small programs called
+units, which are integrated in the next phase. Each unit is developed and tested for its functionality, which is
+referred to as Unit Testing.
+• Integration and Testing: All the units developed in the implementation phase are integrated into a system
+after testing of each unit. Post integration the entire system is tested for any faults and failures.
+• Deployment of system: Once the functional and non-functional testing is done; the product is deployed in
+the customer environment or released into the market.
+• Maintenance: There are some issues which come up in the client environment. To fix those issues, patches
+are released. Also to enhance the product some better versions are released. Maintenance is done to deliver
+these changes in the customer environment.
+
+NEED OF PROPOSED SYSTEM
+The need of my work is to make people fit. Now-days people are not taking care of their bodies.
+In india only 0.3% of people go to gym.in this time my people is very useful for this people.
+People face many challenges for going gym like, money problem, lack of information, etc.
+Technology make people lazy. In the time of technology the role of home workout apps & websites are
+very crucial.
+Covid-19 pandemic raised the prices of gyms. So the demand of home-workout websites and apps
+increased.
+The main objective of my project is to people fit & strong.
+
+FEASIBILITY STUDY
+The feasibility study of the system includes:
+
+• Technical feasibility
+• Economical feasibility
+• Operational feasibility
+
+SYSTEM FEATURES
+User friendly interface
+Attractive interface
+Dynamic workout videos
+Attractive Interface
+A.I. generated Videos
+High resolution photos
+User-Generated reviews
+
+HARDWARE AND SOFTWARE
+REQUIREMENT
+ Hardware Requirement
+•
+
+Monitor
+
+•
+
+CPU
+
+•
+
+Keyboard and Mouse
+
+•
+
+RAM : 2GB
+
+•
+
+Hard Disk : 512GB
+
+•
+
+Processor : Intel core i3 processor
+
+➢Software Requirement:
+•
+
+Operating System : Windows
+
+•
+
+XAMPP Control Panel
+
+•
+
+Visual Studio Code
+
+INTRODUCTION TO PHP
+•
+
+PHP stands for Hypertext Pre-Processor. PHP is a scripting language used to develop static and dynamic webpages
+and web applications.
+
+•
+
+PHP page is a file with a “.php” extension can contain a combination of HTML Tags and PHP Scripts.
+
+•
+
+PHP Supports many databases (MySQL and PHP Combination is widely used.)
+
+•
+
+PHP is an open-source scripting language.
+
+➢ Features :
+•
+•
+•
+•
+•
+•
+
+Familiarity
+Simplicity
+Efficiency
+Security
+Flexibility
+Object-Oriented
+
+INTRODUCTION TO MYSQL
+•
+
+MySQL is a database system used for developing web-based software applications.
+
+•
+
+MySQL used for both small and large applications.
+
+•
+
+MySQL is a Relational Database Management System (RDBMS).
+
+•
+
+MySQL is fast, reliable and flexible and easy to use.
+
+•
+
+MySQL supports standard SQL (Structured Query Language).
+
+•
+
+MySQL is free to download and use.
+
+•
+
+MySQL was developed by Michael Widenius and David Axmark in 1994.
+
+•
+
+MySQL is presently developed, distributed and supported by Oracle Corporation.
+
+•
+
+MySQL written in C,C++.
+
+DATA FLOW DIAGRAM
+The Data Flow Diagram is a graphical aid for defining systems inputs, processes and outputs.
+It represents flow of data through the system.
+ Symbols used in DFD:
+
+ Process: Here flow of data is
+
+ External Entity: A source or destination of data,
+
+ A data flow: It is packet of data. It
+
+ Data store: Any store data but with no
+
+transformed. E.g. Forms Distribution,
+Preparing Merit list, etc.
+
+may be in the form of document, letter
+etc.
+
+which is external to the system. E.g. Admin,
+Customer etc.
+
+reference to the physical method of storing.
+
+➢ Context Level DFD – 0 Level :
+
+➢ 1st Level Admin Side DFD :
+
+ 2nd Level Admin Side DFD-(2.0):
+
+ 1st Level User side DFD :
+
+ 2nd Level User side DFD(4.0) :
+
+ 2nd Level User side DFD(5.0) :
+
+DATA DICTIONARY
+➢ Table Name: Admin_Mst
+
+➢ Table Name: Customer_Mst
+
+➢ Purpose: To store Admin detail.
+
+➢ Purpose: To store Customer detail.
+
+Field
+Name
+
+Type
+
+Constrai
+nts
+
+Description
+
+A_ID
+
+int(10)
+
+Primary Key
+
+Admin's unique ID
+
+A_Nm
+
+varchar(3
+0)
+varchar(1
+0)
+
+Not Null
+
+Admin Name
+
+Not Null
+
+Password
+
+A_Pwd
+
+Field
+Name
+
+Data Type
+
+Constraints
+
+Description
+
+C_Id
+
+int(10)
+
+Customer unique id
+
+C_Nm
+C_Gen
+
+varchar(3
+0)
+char(1)
+
+PrimaryKe
+y
+Not Null
+Not Null
+
+Customer Gender
+
+C_Dob
+
+date
+
+Not Null
+
+Customer Date of Birth
+
+C_Mno
+
+int(10)
+
+Not Null
+
+Customer MobileNo
+
+C_Emai varchar(2
+l
+0)
+C_Pwd varchar(1
+0)
+
+Not Null
+
+Customer Email Id
+
+Not Null
+
+Password
+
+Customer Name
+
+ Table Name: Video_Mst
+•Purpose: To store videos
+details.
+Field
+Nam
+e
+
+Data
+Type
+
+Constraints
+
+Description
+
+v_Id
+
+int(10)
+
+Primary Key
+
+video unique id
+
+Not null
+
+Video’s name
+
+Not Null
+
+Video’s link
+
+varchar
+(10)
+v_dtl varchar
+(50)
+
+v_nm
+
+14. Screen shots:
+
+TESTING AND
+IMPEMENTATION
+
+• Testing is a group of techniques to determine the correctness of the application under the predefined
+script but testing cannot find all the defect of application.
+
+ Stages of Testing Process:
+Unit Testing :Unit testing involves
+the testing of each unit or an
+individual component of the
+software application
+• Integration Testing: Integration testing
+is the second level of the software
+testing process comes after unit testing.
+
+•
+
+• System Testing: System testing includes testing of a
+fully integrated software system.
+
+•
+
+Acceptance Testing: Acceptance testing is formal testing
+based on user requirements and function processing.
+
+LIMITATIONS
+• This system can’t send notifications to any user.
+• This system haven’t 24*7 Customer support.
+• This system can’t provide any facilities to print information.
+
+FEATURE ENHANCEMENT:
+Gym Workout
+Premium workouts
+Water Reminder
+24*7 Customer Support
+Calorie Calculator
+
+CONCLUSION
+In conclusion, our home workout website is your key to unlocking a world of fitness,
+health, and vitality, all from the convenience of your own home. This documentation
+has walked you through the essentials of effective home workouts, nutrition,
+equipment, and safety, recognizing the changing landscape of fitness where people
+increasingly value their well-being
+What distinguishes our website is our unwavering commitment to your success. We
+are constantly evolving and adapting to bring you the latest trends and research in the
+fitness world. Our aim is to provide you with innovative, enjoyable, and results-driven
+home workouts.
+Our mission is straightforward but impactful: "To empower individuals to lead
+healthier lives by offering them comprehensive access to effective home workout
+solutions." We believe that a healthier you is not just a dream; it's an attainable reality.
+Thank you for choosing our home workout website as your partner in your fitness
+journey. We are thrilled to join you on this path, provide you with the support and
+resources you need, and celebrate your successes along the way. Keep pushing your
+boundaries, stay dedicated, and remember that your fitness journey starts right at
+home.
+ .
+
+BIBLOGRAPHY
+ Book References:
+Book References:
+Learning PHP : A step-by-step Guide to Create Dynamic Website by
+Robin Nixon.
+Murach’s MySQL by Jeol Murach.
+Web References:
+www.w3school.com
+https://www.cult.fit/fitness/cultpass-live
+www.tutorialspoint.com
+www.javatpoint.com
+
+www.youtube.com
+
+www.amazon.in
+
+www.pawsindia.com
+
+www.petsworld.in
+
+www.petshopindia.com
+
+

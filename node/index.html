@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pied Piper Mesh | Secure</title>
+    <style>
+        :root { --p: #00e676; --bg: #0a0a0a; --c: #151515; --t: #fff; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--t); margin: 0; padding: 15px; }
+        header { border-bottom: 2px solid var(--p); padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        h1 { color: var(--p); font-size: 1.5rem; margin: 0; }
+        .grid { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: auto; }
+        .card { background: var(--c); border-radius: 10px; padding: 15px; border: 1px solid #333; }
+        .card h2 { margin: 0 0 10px 0; font-size: 1rem; color: var(--p); border-bottom: 1px solid #222; padding-bottom: 5px; }
+        .stats { font-size: 0.8rem; color: #888; margin-bottom: 15px; line-height: 1.4; }
+        .item { display: flex; justify-content: space-between; align-items: center; background: #222; padding: 8px; margin-bottom: 5px; border-radius: 5px; font-size: 0.85rem; }
+        input { width: 100%; padding: 10px; background: #000; border: 1px solid #444; color: #fff; border-radius: 5px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: var(--p); border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .status { height: 80px; overflow-y: auto; background: #000; color: #0f0; padding: 8px; font-size: 0.75rem; border-radius: 5px; font-family: monospace; }
+        .badge { background: #2e7d32; font-size: 0.7rem; padding: 2px 6px; border-radius: 10px; }
+        @media(min-width: 600px){ .grid { flex-direction: row; flex-wrap: wrap; max-width: 900px; } .card { flex: 1; min-width: 300px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PIED PIPER SECURE MESH</h1>
+        <div id="tracker-status" style="font-size: 0.7rem; color: #ff5252;">Finding Tracker...</div>
+    </header>
+    <div class="grid">
+        <div class="card" id="web-node-card">
+            <h2>Web Node Mode</h2>
+            <div class="stats">Make this browser an active storage node in the mesh.</div>
+            <button id="web-node-btn" onclick="toggleWebNode()" style="background: #444;">ENABLE STORAGE MODE</button>
+            <div id="web-storage-stats" style="font-size: 0.7rem; margin-top: 10px; color: #888;"></div>
+        </div>
+        <div class="card">
+            <h2>Network Status</h2>
+            <div class="stats" id="info">Node: Connecting...</div>
+            <div id="nodes"></div>
+        </div>
+        <div class="card">
+            <h2>Secure Storage</h2>
+            <div style="margin-bottom: 25px;">
+                <label style="font-size: 0.8rem; opacity: 0.8;">Local Path (Server-side):</label>
+                <input type="text" id="path" placeholder="C:/data/file.txt">
+                <button onclick="store()" style="background: #2e7d32; color: #fff;">DISTRIBUTE FROM PATH</button>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+            <div>
+                <label style="font-size: 0.8rem; opacity: 0.8;">Upload from Device:</label>
+                <input type="file" id="file-upload" style="margin-top: 10px;">
+                <button onclick="uploadDevice()" style="margin-top: 10px;">SECURE UPLOAD & MESH</button>
+            </div>
+            <h2 style="margin-top: 30px;">Encrypted Stash</h2>
+            <div id="files"></div>
+        </div>
+        <div class="card" style="width: 100%; flex: none;">
+            <h2>Live Mesh Logs</h2>
+            <div class="status" id="log"></div>
+        </div>
+    </div>
+    <script>
+        const log = (m) => { const l = document.getElementById('log'); l.innerHTML += `<div>> ${m}</div>`; l.scrollTop = l.scrollHeight; };
+        let isWebNode = false;
+        let pId = "web_" + Math.random().toString(36).substr(2, 9);
+        let ws = null;
+        let db = null;
+
+        // Initialize IndexedDB
+        const request = indexedDB.open("PiedPiperMesh", 1);
+        request.onupgradeneeded = (e) => { db = e.target.result; db.createObjectStore("chunks"); };
+        request.onsuccess = (e) => { db = e.target.result; updateStorageStats(); };
+
+        const updateStorageStats = () => {
+            const tx = db.transaction("chunks", "readonly");
+            const store = tx.objectStore("chunks");
+            const count = store.count();
+            count.onsuccess = () => { document.getElementById('web-storage-stats').innerText = `Stored Chunks: ${count.result}`; };
+        };
+
+        function toggleWebNode() {
+            isWebNode = !isWebNode;
+            const btn = document.getElementById('web-node-btn');
+            btn.innerText = isWebNode ? "STORAGE MODE: ACTIVE" : "ENABLE STORAGE MODE";
+            btn.style.background = isWebNode ? "#00e676" : "#444";
+            btn.style.color = isWebNode ? "#000" : "#fff";
+            if (isWebNode) { startWebNode(); }
+        }
+
+        async function startWebNode() {
+            const net = await fetch('/network'); const netD = await net.json();
+            if (!netD.tracker) return log("Error: Tracker not found.");
+            ws = new WebSocket(netD.tracker);
+            ws.onopen = () => {
+                ws.send(json({type: "register", node_id: pId, address: "websocket_relay", node_type: "WEB_NODE"}));
+                log("Browser registered as active WEB_NODE");
+            };
+            ws.onmessage = async (e) => {
+                const msg = JSON.parse(e.data);
+                if (msg.type === "relay_store") {
+                    const tx = db.transaction("chunks", "readwrite");
+                    tx.objectStore("chunks").put(msg.data, msg.chunk_name);
+                    log(`Relay: Stored chunk ${msg.chunk_name}`);
+                    updateStorageStats();
+                } else if (msg.type === "relay_retrieve") {
+                    const tx = db.transaction("chunks", "readonly");
+                    const req = tx.objectStore("chunks").get(msg.chunk_name);
+                    req.onsuccess = () => {
+                        ws.send(json({type: "relay_response", target_id: msg.origin_id, chunk_name: msg.chunk_name, data: req.result}));
+                    };
+                }
+            };
+        }
+
+        const json = (o) => JSON.stringify(o);
+
+        async function refresh() {
+            try {
+                const nr = await fetch('/network'); const nd = await nr.json();
+                document.getElementById('info').innerHTML = `Node: <b>${nd.self}</b>`;
+                if(nd.tracker) {
+                    document.getElementById('tracker-status').innerText = `Tracker: ${nd.tracker}`;
+                    document.getElementById('tracker-status').style.color = '#00e676';
+                }
+                const nodesList = document.getElementById('nodes'); nodesList.innerHTML = '';
+                Object.entries(nd.nodes).forEach(([id, info]) => {
+                    nodesList.innerHTML += `<div class="item">${id.slice(0,12)}... <span class="badge" style="background:${info.type==='WEB_NODE'?'#2196F3':'#2e7d32'}">${info.type}</span></div>`;
+                });
+                const fr = await fetch('/files'); const fd = await fr.json();
+                const fileList = document.getElementById('files'); fileList.innerHTML = '';
+                fd.files.forEach(x => {
+                    const isReady = fd.ready.includes(x);
+                    fileList.innerHTML += `<div class="item">${x} <div><button style="width:auto;padding:2px 8px;font-size:0.7rem;background:#444;color:#fff" onclick="fetchFile('${x}')">DECRYPT</button>${isReady ? `<button style="width:auto;padding:2px 8px;font-size:0.7rem;background:#00e676;color:#000;margin-left:5px" onclick="window.location.href='/api/download_ready/${x}'">DOWNLOAD</button>` : ''}</div></div>`;
+                });
+            } catch(e){}
+        }
+        async function store() {
+            const p = document.getElementById('path').value; if(!p) return;
+            log(`Distributing from local path: ${p}`);
+            const f = new FormData(); f.append('file_path', p);
+            await fetch('/api/store', {method: 'POST', body: f});
+            document.getElementById('path').value = '';
+        }
+        async function uploadDevice() {
+            const fileInput = document.getElementById('file-upload');
+            if (fileInput.files.length === 0) return alert("Select a file first");
+            const file = fileInput.files[0];
+            log(`Uploading '${file.name}' from browser to mesh...`);
+            const f = new FormData(); f.append('file', file);
+            await fetch('/api/upload_and_store', {method: 'POST', body: f});
+            fileInput.value = '';
+        }
+        async function fetchFile(x) { log(`Fetching & decrypting: ${x}`); const f = new FormData(); f.append('filename', x); await fetch('/api/retrieve', {method: 'POST', body: f}); }
+        setInterval(refresh, 2000);
+    </script>
+</body>
+</html>
