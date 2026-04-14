@@ -152,6 +152,13 @@
         // Remote Join Initialization
         const urlParams = new URLSearchParams(window.location.search);
         const remoteTracker = urlParams.get('tracker');
+        const remoteSecret = urlParams.get('secret');
+
+        if (remoteSecret) {
+            log(`[SECURITY] Using MESH_KEY from shared link...`);
+            // We use the provided secret if it's there
+        }
+
         if (remoteTracker) {
             current_tracker = remoteTracker;
             log(`[REMOTE] Joining External Hub: ${remoteTracker}`);
@@ -195,10 +202,35 @@
                 current_tracker = netD.tracker;
             }
             if (!current_tracker) return log("Error: Hub not found.");
+            
+            // LOCALHOST FIX: If tracker is '127.0.0.1' but we are on a phone,
+            // we must use the hostname we used to load the page.
+            if (current_tracker.includes("127.0.0.1") || current_tracker.includes("localhost")) {
+                const url = new URL(current_tracker);
+                if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
+                    log(`[NETWORK] Correcting Localhost Hub -> ${window.location.hostname}`);
+                    current_tracker = `ws://${window.location.hostname}:${url.port}${url.pathname}`;
+                }
+            }
+
+            // Use MESH_KEY from constant or URL
+            const activeSecret = remoteSecret || MESH_KEY;
+
             ws = new WebSocket(current_tracker);
             ws.onopen = () => {
-                ws.send(json({type: "register", node_id: pId, address: "websocket_relay", node_type: "WEB_NODE"}));
+                ws.send(json({
+                    type: "register", 
+                    secret: activeSecret, 
+                    node_id: pId, 
+                    address: "websocket_relay", 
+                    node_type: "WEB_NODE"
+                }));
                 log("Browser registered as active WEB_NODE");
+            };
+            ws.onerror = (e) => log("[ERROR] WebSocket connection failed. Tracker might be offline or blocked by firewall.");
+            ws.onclose = (e) => {
+                log(`[DISCONNECT] Mesh connection lost (Code: ${e.code})`);
+                if (e.code === 4003) log("[AUTH ERROR] MESH_KEY unauthorized! Check shared link.");
             };
             ws.onmessage = async (e) => {
                 const msg = JSON.parse(e.data);
@@ -242,9 +274,10 @@
                 nodesList.innerHTML = '';
                 const nodesArr = Object.entries(nd.nodes);
                 nodesArr.forEach(([id, info]) => {
+                    const isYou = (id === nd.self || id === pId);
                     nodesList.innerHTML += `
                         <div class="item">
-                            ${id === nd.self ? '<b>(YOU)</b> ' : ''}${id.slice(0,10)}... 
+                            ${isYou ? '<b>(YOU)</b> ' : ''}${id.slice(0,10)}... 
                             <span class="badge" style="background:${info.type==='WEB_NODE'?'#2196F3':'#2e7d32'}">${info.type}</span>
                         </div>`;
                 });
